@@ -36,9 +36,9 @@ in {
     my.features.keyboard.enable = true;
     my.features.programming.enable = true;
 
-    my.features.TODO.enable = true;
+    my.features.TODO.enable = false;
     my.features.astro.enable = true;
-    my.features.paperless.enable = false;
+    my.features.paperless.enable = true;
 
     imports = [
       ./_hardware.nix
