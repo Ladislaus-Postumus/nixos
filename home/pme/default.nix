@@ -27,8 +27,11 @@
     autoEnable = true;
     polarity = "dark";
     base16Scheme = "${pkgs.base16-schemes}/share/themes/catppuccin-mocha.yaml";
-    targets.xresources.enable = true;
-    targets.firefox.profileNames = ["default"];
+    targets = {
+      xresources.enable = true;
+      firefox.profileNames = ["default"];
+      gnome.enable = false;
+    };
     fonts = {
       monospace = {
         package = pkgs.jetbrains-mono;

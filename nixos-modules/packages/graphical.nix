@@ -19,7 +19,7 @@ in {
       kitty
       libnotify # api/lib that provides notify-send events
       mpv # video
-      nitrokey-app2
+      #nitrokey-app2
       pamixer # cli audio controls (mute, up, down, etc)
       playerctl # cli media controller (play/pause, next)
       polkit_gnome
