@@ -10,9 +10,10 @@ in {
 
   config = mkIf config.my.features.astro.enable {
     environment.systemPackages = with pkgs; [
+      darktable
+      exiftool
       gimp3
       siril
-      exiftool
     ];
   };
 }
