@@ -122,7 +122,7 @@
           && mv $cache.tmp $cache & } </dev/null >/dev/null &!
 
         print ""
-        awk '/^# /{h1=$0; sub(/^#+ +/, "", h1)} /^## /{h2=$0; sub(/^##+ +/, "", h2)} /^>/{sub(/^>+ +/, ""); quote=quote $0 "\n"; next} /^—/{if(quote){sub(/^— +/, ""); printf "\033[3m%s—%s %s %s\033[0m\0", quote, h1, h2, $0; quote=""}}' ~/notes/quotes.norg | shuf -n 1 -z | tr '\0' '\n'
+        awk '/^# /{h1=$0; sub(/^#+ +/, "", h1)} /^## /{h2=$0; sub(/^##+ +/, "", h2)} /^>/{sub(/^>+ +/, ""); quote=quote $0 "\n"; next} /^\s*—/{if(quote){sub(/^\s*— +/, ""); printf "\033[3m%s\033[90m—%s · %s · %s\033[0m\0", quote, h1, h2, $0; quote=""}}' ~/notes/quotes.norg | shuf -n 1 -z | tr '\0' '\n'
       fi
     '';
   };
