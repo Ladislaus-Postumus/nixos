@@ -7,8 +7,8 @@
 
   imports = [
     inputs.stylix.homeModules.stylix
-    #./direnv.nix
     inputs.self.modules.homeManager.direnv
+    inputs.self.modules.homeManager.xsession
     ./firefox.nix
     ./git.nix
     ./nvim/default.nix
