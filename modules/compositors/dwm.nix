@@ -1,14 +1,9 @@
 {
-  config,
-  pkgs,
-  lib,
-  inputs,
-  ...
-}: let
-  inherit (lib) mkEnableOption mkIf;
-in {
-  options.my.features.dwm.enable = mkEnableOption "enable dwm window manager";
-  config = mkIf config.my.features.dwm.enable {
+  flake.modules.nixos.dwm = {
+    pkgs,
+    inputs,
+    ...
+  }: {
     nixpkgs.overlays = [
       (final: prev: {
         dwm = prev.dwm.overrideAttrs (_: {
@@ -26,9 +21,11 @@ in {
       })
     ];
 
-    services.xserver.enable = true;
-    services.xserver.displayManager.startx.enable = true;
-    services.xserver.windowManager.dwm.enable = true;
+    services.xserver = {
+      enable = true;
+      displayManager.startx.enable = true;
+      windowManager.dwm.enable = true;
+    };
 
     environment.systemPackages = [
       pkgs.dwmblocks

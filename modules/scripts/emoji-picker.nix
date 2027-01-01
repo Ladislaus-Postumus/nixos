@@ -1,5 +1,5 @@
 {inputs, ...}: {
-  flake.modules.nixos.emoji-picker = {pkgs, ...}: let
+  flake.modules.nixos.scripts-emoji-picker = {pkgs, ...}: let
     #gemoji = "${inputs.gemoji}/db/emoji.json";
     dmenu-gitmoji = pkgs.writeShellApplication {
       name = "dmenu-gitmoji";

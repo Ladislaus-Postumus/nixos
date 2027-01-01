@@ -1,14 +1,5 @@
 {
-  pkgs,
-  lib,
-  config,
-  ...
-}: let
-  inherit (lib) mkEnableOption mkIf;
-in {
-  options.my.features.graphical.enable = mkEnableOption "apps for graphical systems/entertainment";
-
-  config = mkIf config.my.features.graphical.enable {
+  flake.modules.nixos.packages-graphical = {pkgs, ...}: {
     environment.systemPackages = with pkgs; [
       discord
       dunst # todo: home-manager? // listens to notify events and displays

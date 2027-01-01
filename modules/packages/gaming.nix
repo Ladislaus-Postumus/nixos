@@ -1,14 +1,5 @@
 {
-  pkgs,
-  lib,
-  config,
-  ...
-}: let
-  inherit (lib) mkEnableOption mkIf;
-in {
-  options.my.features.gaming.enable = mkEnableOption "apps for gaming";
-
-  config = mkIf config.my.features.gaming.enable {
+  flake.modules.nixos.packages-gaming = {pkgs, ...}: {
     environment.systemPackages = with pkgs; [
       faugus-launcher
       heroic

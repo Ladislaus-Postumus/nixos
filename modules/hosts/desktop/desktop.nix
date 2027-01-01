@@ -8,9 +8,24 @@ in {
   flake.nixosConfigurations.desktop = inputs.nixpkgs.lib.nixosSystem {
     specialArgs = {inherit inputs;}; # bridge: old modules expect `inputs`
     modules = [
+      nixos.dwm
       nixos.desktop
-      nixos.emoji-picker
-      nixos.dcalc
+      nixos.packages-core
+
+      nixos.scripts-emoji-picker
+      nixos.scripts-dcalc
+
+      #nixos.packages-TODO
+      nixos.packages-astro
+      nixos.packages-gaming
+      nixos.packages-graphical
+      nixos.packages-programming
+      nixos.packages-x11
+
+      nixos.users-pme
+      nixos.users-groups
+      nixos.users-scanner
+
       inputs.stylix.nixosModules.stylix
       ../../../nixos-modules
     ];
@@ -19,25 +34,13 @@ in {
   flake.modules.nixos.desktop = {
     pkgs,
     config,
-    inputs,
     ...
   }: {
-    my.users.pme.enable = true;
-    my.users.tech.enable = true;
-
     my.mounts.astro.enable = true;
 
     my.features.systemd-boot.enable = true;
-    my.features.dwm.enable = true;
-    my.features.graphical.enable = true;
-    my.features.x11.enable = true;
-
-    my.features.gaming.enable = true;
     my.features.keyboard.enable = true;
-    my.features.programming.enable = true;
 
-    my.features.TODO.enable = false;
-    my.features.astro.enable = true;
     my.features.paperless.enable = true;
 
     imports = [

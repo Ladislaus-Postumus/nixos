@@ -1,14 +1,5 @@
 {
-  pkgs,
-  lib,
-  config,
-  ...
-}: let
-  inherit (lib) mkEnableOption mkIf;
-in {
-  options.my.features.x11.enable = mkEnableOption "apps only for x11 systems";
-
-  config = mkIf config.my.features.x11.enable {
+  flake.modules.nixos.packages-x11 = {pkgs, ...}: {
     environment.systemPackages = with pkgs; [
       flameshot
       gammastep

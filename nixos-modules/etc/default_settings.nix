@@ -5,7 +5,7 @@
   ];
 
   # Enable networking
-  networking.networkmanager.enable = config.my.features.graphical.enable;
+  networking.networkmanager.enable = true;
 
   # Set your time zone.
   time.timeZone = "Europe/Berlin";

@@ -1,18 +1,13 @@
 {
-  config,
-  lib,
-  ...
-}: let
-  inherit (lib) mkEnableOption mkIf;
-in {
-  options.my.users.tech.enable = mkEnableOption "allow technichal users";
-  config = mkIf config.my.users.tech.enable {
+  flake.modules.nixos.users-guest = {
     users.users.guest = {
       isNormalUser = true;
       description = "Guest";
       extraGroups = [];
     };
+  };
 
+  flake.modules.nixos.users-scanner = {
     users.users.scanner = {
       isSystemUser = true;
       createHome = false;
